@@ -1,0 +1,54 @@
+name: digital-thread
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Requirements quality (EARS, INCOSE wording, need links)
+        run: python tools/check_requirements.py requirements/requirements.yaml
+
+      - name: ReqIF export and schema validation
+        run: |
+          python tools/export_reqif.py
+          reqif validate --use-reqif-schema requirements/bess.reqif
+
+      - name: Generated SysML requirements match the YAML
+        run: |
+          python tools/gen_sysml_requirements.py
+          git diff --exit-code model/requirements.sysml
+
+      - name: Model traceability (every requirement satisfied by a part)
+        run: python tools/check_model.py
+
+      - name: Verification tests
+        run: pytest
+
+      - name: Traceability report (every requirement verified and passing)
+        run: python tools/trace_report.py
+
+      - name: Generated model views match the model
+        run: |
+          python tools/gen_views.py
+          git diff --exit-code docs/views.md
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            reports/
+            requirements/bess.reqif

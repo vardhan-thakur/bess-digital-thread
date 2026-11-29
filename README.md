@@ -1,5 +1,7 @@
 # BESS Digital Thread
 
+![digital-thread](https://github.com/vardhan-thakur/bess-digital-thread/actions/workflows/digital-thread.yml/badge.svg)
+
 An end-to-end requirements-to-verification pipeline for a battery energy storage system (BESS) controller: stakeholder needs and EARS requirements exchanged as ReqIF, a SysML v2 textual model with satisfy links, a Python simulation of the controller, and verification tests tagged by requirement ID.
 
 The aim is to show traceability from stakeholder concern to verified evidence, using only open tools and public information.
@@ -54,4 +56,4 @@ python tools/gen_views.py
 
 ## Status
 
-Work in progress. Next: automated traceability report and CI.
+Requirements, model, simulation, verification and CI complete. Full traceability matrix: [reports/traceability.md](reports/traceability.md).
