@@ -1,0 +1,343 @@
+# BESS controller: stakeholder needs and system requirements
+# Single source of truth. ReqIF and SysML files are generated from this file.
+# Schema: requirements/SCHEMA.md. Numeric values are justified in docs/decisions.md.
+
+needs:
+  - id: N-01
+    stakeholder: Asset owner
+    concern: SC-01
+    text: The asset owner needs the unit to deliver the charge and discharge power the EMS requests, so that trades are fulfilled.
+
+  - id: N-02
+    stakeholder: Asset owner
+    concern: SC-02
+    text: The asset owner needs the EMS to know at all times how much power and energy the battery can really deliver.
+
+  - id: N-03
+    stakeholder: Asset owner
+    concern: SC-03
+    text: The asset owner needs the battery to last its planned lifetime.
+
+  - id: N-04
+    stakeholder: Battery supplier
+    concern: SC-04
+    text: The battery supplier needs the cells to stay within the warranty limits for state of charge, temperature and charge rate.
+
+  - id: N-05
+    stakeholder: Grid operator
+    concern: SC-05
+    text: The grid operator needs the power exchanged at the connection point to stay within the agreed connection capacity.
+
+  - id: N-06
+    stakeholder: Grid operator
+    concern: SC-06
+    text: The grid operator needs the unit to behave predictably when it loses contact with the EMS.
+
+  - id: N-07
+    stakeholder: Fire and safety authority
+    concern: SC-07
+    text: The fire and safety authority needs the unit to be made electrically safe and disconnected from the grid as soon as a fire is detected.
+
+  - id: N-08
+    stakeholder: Fire and safety authority
+    concern: SC-08
+    text: The fire and safety authority needs the cells to be kept away from temperatures where thermal runaway becomes likely.
+
+  - id: N-09
+    stakeholder: Fire and safety authority
+    concern: SC-09
+    text: The fire and safety authority needs any person on site to be able to stop all power flow at once.
+
+  - id: N-10
+    stakeholder: Maintenance technician
+    concern: SC-10
+    text: The maintenance technician needs no power to flow while work is being done on the unit.
+
+  - id: N-11
+    stakeholder: Maintenance technician
+    concern: SC-11
+    text: The maintenance technician needs alarms and faults to be reported clearly enough to find the cause.
+
+requirements:
+  # ---------------- N-01: deliver requested power ----------------
+  - id: SR-001
+    parent: N-01
+    pattern: event-driven
+    text: When an EMS power setpoint is received in Normal mode, the BESS controller shall send the limited setpoint to the inverter within 200 ms.
+    rationale: Two controller cycles of 100 ms. Fast enough for arbitrage, where setpoints change every few minutes.
+    verification: Test
+    verification_question: Does the inverter setpoint change within 200 ms of a new EMS setpoint arriving in Normal mode?
+
+  - id: SR-002
+    parent: N-01
+    pattern: event-driven
+    text: When the EMS sends a start command in Standby mode and no limit is violated, the BESS controller shall enter Normal mode within 1 s.
+    rationale: Starting is not time-critical; 1 s allows the start checks to complete.
+    verification: Test
+    verification_question: Is the mode Normal within 1 s of a start command, when all values are inside their limits?
+
+  - id: SR-003
+    parent: N-01
+    pattern: event-driven
+    text: When the EMS sends a stop command in Normal mode, the BESS controller shall ramp the power setpoint to 0 kW within 10 s.
+    rationale: A planned stop is ramped rather than stepped to avoid a sudden power jump at the grid connection.
+    verification: Test
+    verification_question: Does the power setpoint reach 0 kW within 10 s of a stop command, without stepping straight to zero?
+
+  - id: SR-004
+    parent: N-01
+    pattern: event-driven
+    text: When the power setpoint reaches 0 kW after an EMS stop command, the BESS controller shall enter Standby mode within 1 s.
+    rationale: Completes the Normal to Standby transition described in the ConOps.
+    verification: Test
+    verification_question: Is the mode Standby within 1 s of the ramp reaching 0 kW?
+
+  # ---------------- N-02: EMS knows real availability ----------------
+  - id: SR-005
+    parent: N-02
+    pattern: ubiquitous
+    text: The BESS controller shall report the state of charge, available charge power and available discharge power to the EMS at least once every 1 s.
+    rationale: The EMS can only avoid selling unavailable capacity if it sees the limits continuously.
+    verification: Test
+    verification_question: Are SoC and both available-power values reported at an interval of 1 s or less?
+
+  - id: SR-006
+    parent: N-02
+    pattern: event-driven
+    text: When the BESS controller sends the inverter a setpoint lower than the EMS setpoint, the BESS controller shall report the limiting reason to the EMS within 1 s.
+    rationale: Without a reason, the EMS sees a shortfall but cannot tell a temporary limit from a fault.
+    verification: Test
+    verification_question: Is a limiting reason reported within 1 s whenever the forwarded setpoint is lower than the requested one?
+
+  # ---------------- N-03: battery lifetime (normal limits, OD-01) ----------------
+  - id: SR-007
+    parent: N-03
+    pattern: state-driven
+    text: While the state of charge is below 15 %, the BESS controller shall limit discharge power linearly from 1000 kW at 15 % to 0 kW at 10 %.
+    rationale: Gradual reduction near the lower limit (OD-01) protects the cells and warns the EMS before capacity runs out.
+    verification: Test
+    verification_question: At 12.5 % SoC, is the discharge limit 500 kW, and at 10 % is it 0 kW?
+
+  - id: SR-008
+    parent: N-03
+    pattern: state-driven
+    text: While the state of charge is above 85 %, the BESS controller shall limit charge power linearly from 1000 kW at 85 % to 0 kW at 90 %.
+    rationale: Mirror of SR-007 at the upper limit. Limits are directional, so charge and discharge are specified separately.
+    verification: Test
+    verification_question: At 87.5 % SoC, is the charge limit 500 kW, and at 90 % is it 0 kW?
+
+  - id: SR-009
+    parent: N-03
+    pattern: state-driven
+    text: While the state of charge is at or below 10 %, the BESS controller shall limit discharge power to 0 kW.
+    rationale: Hard floor below the derating range of SR-007, so behaviour is defined for every SoC value.
+    verification: Test
+    verification_question: At 8 % SoC with a 1000 kW discharge request, is the inverter setpoint 0 kW?
+
+  - id: SR-010
+    parent: N-03
+    pattern: state-driven
+    text: While the state of charge is at or above 90 %, the BESS controller shall limit charge power to 0 kW.
+    rationale: Hard ceiling above the derating range of SR-008.
+    verification: Test
+    verification_question: At 92 % SoC with a 1000 kW charge request, is the inverter setpoint 0 kW?
+
+  - id: SR-011
+    parent: N-03
+    pattern: state-driven
+    text: While the state of charge is below 15 %, the BESS controller shall permit charge power up to 1000 kW.
+    rationale: Low SoC blocks discharge but must not block charging, which brings the battery back into its healthy range.
+    verification: Test
+    verification_question: At 8 % SoC with a 1000 kW charge request, is the inverter setpoint 1000 kW charge?
+
+  # ---------------- N-04: warranty limits ----------------
+  - id: SR-012
+    parent: N-04
+    pattern: ubiquitous
+    text: The BESS controller shall limit charge power and discharge power to a maximum of 1000 kW.
+    rationale: 1000 kW on a 2 MWh battery is 0.5 C, the rate of a 2-hour configuration.
+    verification: Test
+    verification_question: With a 1500 kW request in either direction, is the inverter setpoint 1000 kW?
+
+  - id: SR-013
+    parent: N-04
+    pattern: state-driven
+    text: While any cell temperature is above 45 °C, the BESS controller shall limit charge power and discharge power to 500 kW.
+    rationale: Fault category in OD-04. Halving the current reduces heat generation before the hard limits are reached.
+    verification: Test
+    verification_question: At a cell temperature of 47 °C with a 1000 kW request, is the inverter setpoint 500 kW?
+
+  - id: SR-014
+    parent: N-04
+    pattern: unwanted-behaviour
+    text: If any cell temperature exceeds 55 °C, then the BESS controller shall limit charge power to 0 kW within 1 s.
+    rationale: Charging adds the most heat and stress at high temperature; 55 °C is the charging limit in the ConOps.
+    verification: Test
+    verification_question: Is charge power 0 kW within 1 s of a cell temperature reading of 56 °C?
+
+  # ---------------- N-05: connection capacity ----------------
+  - id: SR-015
+    parent: N-05
+    pattern: unwanted-behaviour
+    text: If the measured power at the connection point exceeds 1000 kW for longer than 1 s, then the BESS controller shall reduce the inverter setpoint by the excess within 1 s.
+    rationale: SR-012 limits the setpoint; this catches the case where the inverter overshoots it.
+    verification: Test
+    verification_question: With 1100 kW measured for 1.5 s, is the setpoint reduced by 100 kW within the following 1 s?
+
+  # ---------------- N-06: EMS communication loss (OD-02) ----------------
+  - id: SR-016
+    parent: N-06
+    pattern: unwanted-behaviour
+    text: If no valid message is received from the EMS for 5 s, then the BESS controller shall set the power setpoint to 0 kW within 200 ms.
+    rationale: OD-02. The controller cannot follow trades it cannot see; zero power is the predictable safe state.
+    verification: Test
+    verification_question: After 5 s of EMS silence, is the power setpoint 0 kW within a further 200 ms?
+
+  - id: SR-017
+    parent: N-06
+    pattern: event-driven
+    text: When the power setpoint reaches 0 kW after an EMS communication loss, the BESS controller shall enter Standby mode within 1 s.
+    rationale: Matches the ConOps. Communication loss leads to Standby, not Emergency, because nothing is physically wrong.
+    verification: Test
+    verification_question: Is the mode Standby within 1 s of power reaching 0 kW after a communication loss?
+
+  - id: SR-018
+    parent: N-06
+    pattern: state-driven
+    text: While in Standby mode after an EMS communication loss, the BESS controller shall keep the power setpoint at 0 kW until an EMS start command is received.
+    rationale: Prevents the unit from resuming an old setpoint automatically when the link comes back.
+    verification: Test
+    verification_question: When EMS messages resume without a start command, does power stay at 0 kW?
+
+  # ---------------- N-07: fire ----------------
+  - id: SR-019
+    parent: N-07
+    pattern: unwanted-behaviour
+    text: If the fire detection system raises a fire alarm, then the BESS controller shall enter Emergency mode within 100 ms.
+    rationale: One controller cycle. The actions taken in Emergency mode are defined once, in SR-020 to SR-023.
+    verification: Test
+    verification_question: Is the mode Emergency within 100 ms of a fire alarm signal?
+
+  - id: SR-020
+    parent: N-07
+    pattern: event-driven
+    text: When the BESS controller enters Emergency mode, the BESS controller shall set the power setpoint to 0 kW within 200 ms.
+    rationale: Stops the current that could feed a fire. Comes before opening the breaker, so the breaker does not interrupt full current.
+    verification: Test
+    verification_question: Is the power setpoint 0 kW within 200 ms of entering Emergency mode?
+
+  - id: SR-021
+    parent: N-07
+    pattern: event-driven
+    text: When the BESS controller enters Emergency mode, the BESS controller shall command the grid connection breaker to open within 500 ms.
+    rationale: Zero power still leaves the unit connected; opening the breaker isolates it from the grid.
+    verification: Test
+    verification_question: Is an open command sent to the breaker within 500 ms of entering Emergency mode, and after the power setpoint reached 0 kW?
+
+  - id: SR-022
+    parent: N-07
+    pattern: event-driven
+    text: When the BESS controller enters Emergency mode, the BESS controller shall report the triggering cause to the EMS within 1 s.
+    rationale: The EMS must stop trading capacity that no longer exists, and the operator needs to know why.
+    verification: Test
+    verification_question: Does the EMS receive the correct trigger cause within 1 s of entering Emergency mode?
+
+  - id: SR-023
+    parent: N-07
+    pattern: state-driven
+    text: While in Emergency mode, the BESS controller shall reject every EMS power setpoint.
+    rationale: Stops the EMS restarting the unit before a technician has reset it on site.
+    verification: Test
+    verification_question: In Emergency mode, does a 1000 kW EMS setpoint leave the inverter setpoint at 0 kW?
+
+  # ---------------- N-08: thermal runaway ----------------
+  - id: SR-024
+    parent: N-08
+    pattern: unwanted-behaviour
+    text: If any cell temperature exceeds 60 °C, then the BESS controller shall enter Emergency mode within 100 ms.
+    rationale: Emergency category in OD-04. This is the absolute maximum, beyond which stopping everything is the only safe action.
+    verification: Test
+    verification_question: Is the mode Emergency within 100 ms of a cell temperature reading of 61 °C?
+
+  - id: SR-025
+    parent: N-08
+    pattern: event-driven
+    text: When the highest cell temperature exceeds 35 °C, the BESS controller shall send the maximum cooling demand to the HVAC within 5 s.
+    rationale: Cooling acts slowly, so it starts well before the 45 °C derating threshold.
+    verification: Test
+    verification_question: Is the maximum cooling demand sent within 5 s of a cell temperature reading of 36 °C?
+
+  - id: SR-026
+    parent: N-08
+    pattern: unwanted-behaviour
+    text: If a cell temperature reading is missing or outside -40 °C to 100 °C for longer than 2 s, then the BESS controller shall limit charge power and discharge power to 500 kW.
+    rationale: Fault category in OD-04. A failed sensor hides real temperatures, so the unit runs at reduced power until it is repaired.
+    verification: Test
+    verification_question: With one temperature reading missing for 3 s, is the power limited to 500 kW?
+
+  # ---------------- N-09: emergency stop ----------------
+  - id: SR-027
+    parent: N-09
+    pattern: unwanted-behaviour
+    text: If the emergency stop button is pressed, then the BESS controller shall enter Emergency mode within 100 ms.
+    rationale: Same Emergency actions as a fire alarm (SR-020 to SR-023), triggered by a person.
+    verification: Test
+    verification_question: Is the mode Emergency within 100 ms of the emergency stop signal?
+
+  - id: SR-028
+    parent: N-09
+    pattern: state-driven
+    text: While in Emergency mode, the BESS controller shall change to Standby mode only after a reset on the local operator panel while no Emergency trigger is active.
+    rationale: A person on site must confirm the cause is cleared. A remote reset could restart a unit that is still unsafe.
+    verification: Test
+    verification_question: Is a reset refused while a trigger is still active, and accepted into Standby once all triggers are clear?
+
+  # ---------------- N-10: maintenance (OD-03) ----------------
+  - id: SR-029
+    parent: N-10
+    pattern: event-driven
+    text: When the maintenance switch is turned on in Standby mode, the BESS controller shall enter Maintenance mode within 1 s.
+    rationale: Maintenance is entered only from Standby, so power is already 0 kW when people start work.
+    verification: Test
+    verification_question: Is the mode Maintenance within 1 s of the switch being turned on in Standby?
+
+  - id: SR-030
+    parent: N-10
+    pattern: state-driven
+    text: While in Maintenance mode, the BESS controller shall keep the power setpoint at 0 kW.
+    rationale: The core of SC-10. No power flow while people work on the unit.
+    verification: Test
+    verification_question: In Maintenance mode, does a 1000 kW EMS setpoint leave the inverter setpoint at 0 kW?
+
+  - id: SR-031
+    parent: N-10
+    pattern: state-driven
+    text: While in Maintenance mode, the BESS controller shall keep the grid connection breaker open.
+    rationale: Isolation from the grid, in addition to zero power.
+    verification: Test
+    verification_question: In Maintenance mode, is the breaker command 'open' at every controller cycle?
+
+  - id: SR-032
+    parent: N-10
+    pattern: state-driven
+    text: While in Maintenance mode with the HVAC service switch off, the BESS controller shall keep sending a cooling demand to the HVAC.
+    rationale: OD-03. The battery still holds energy and the container still heats up during maintenance.
+    verification: Test
+    verification_question: In Maintenance mode with the service switch off, is a cooling demand still sent when cells are above 35 °C?
+
+  # ---------------- N-11: diagnostics ----------------
+  - id: SR-033
+    parent: N-11
+    pattern: event-driven
+    text: When a fault is detected, the BESS controller shall report the fault code, timestamp and measured value to the EMS within 1 s.
+    rationale: A fault code alone does not tell the technician how far a value was outside its limit.
+    verification: Test
+    verification_question: For an injected sensor fault, does the report contain code, timestamp and value, within 1 s?
+
+  - id: SR-034
+    parent: N-11
+    pattern: ubiquitous
+    text: The BESS controller shall store at least the last 1000 mode changes and faults with their timestamps.
+    rationale: Allows a technician to reconstruct what happened before an incident.
+    verification: Inspection
+    verification_question: Does the event log design hold at least 1000 entries with timestamps?
