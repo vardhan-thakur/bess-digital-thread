@@ -1,0 +1,9 @@
+# Verification records for requirements not verified by an automated test.
+# Each record names the evidence, so a reviewer can repeat the check.
+
+- requirement: SR-034
+  method: Inspection
+  evidence: sim/controller.py, Reporter.__init__ creates the event log as deque(maxlen=EVENT_LOG_SIZE) with EVENT_LOG_SIZE = 1000; mode changes and faults are appended with a timestamp in Reporter.build
+  result: pass
+  inspected_by: Vardhan Thakur
+  date: 2026-11-29
