@@ -1,0 +1,35 @@
+# Words and phrases that make a requirement vague or unverifiable.
+# Based on the INCOSE Guide to Writing Requirements rule summary.
+
+vague_words:
+  - adequate
+  - appropriate
+  - sufficient
+  - reasonable
+  - user-friendly
+  - easy
+  - fast
+  - quickly
+  - slowly
+  - efficient
+  - robust
+  - flexible
+  - approximately
+  - about
+  - several
+  - some
+  - normally
+  - typically
+  - minimize
+  - maximize
+  - optimize
+  - etc
+
+escape_clauses:
+  - as appropriate
+  - where possible
+  - if possible
+  - as far as possible
+  - if necessary
+  - as required
+  - and/or
