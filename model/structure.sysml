@@ -2,6 +2,8 @@ package BESS_Structure {
     doc /* Structure of the BESS site and the BESS controller.
          * External parts are outside the system boundary (see docs/conops.md). */
 
+    private import BESS_Interfaces::*;
+
     // ---------- external systems (outside the boundary) ----------
     part def EMS { doc /* Energy management system: sends setpoints, decides trading. */ }
     part def BatteryWithBMS { doc /* Battery racks and battery management system. */ }
@@ -21,6 +23,14 @@ package BESS_Structure {
 
     part def BESSController {
         doc /* The system of interest. */
+        port emsPort : EMSPort;
+        port bmsPort : BMSPort;
+        port inverterPort : InverterPort;
+        port hvacPort : HVACPort;
+        port firePort : FireSystemPort;
+        port breakerPort : BreakerPort;
+        port panelPort : OperatorPanelPort;
+
         part commandGate : CommandGate;
         part protection : ProtectionMonitor;
         part modeManager : ModeManager;
