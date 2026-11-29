@@ -1,0 +1,2270 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<REQ-IF xmlns="http://www.omg.org/spec/ReqIF/20110401/reqif.xsd">
+  <THE-HEADER>
+    <REQ-IF-HEADER IDENTIFIER="HEADER-BESS">
+      <CREATION-TIME>2026-11-29T10:46:34+00:00</CREATION-TIME>
+      <REQ-IF-TOOL-ID>bess-digital-thread export_reqif.py</REQ-IF-TOOL-ID>
+      <REQ-IF-VERSION>1.0</REQ-IF-VERSION>
+      <SOURCE-TOOL-ID>requirements.yaml</SOURCE-TOOL-ID>
+      <TITLE>BESS controller requirements</TITLE>
+    </REQ-IF-HEADER>
+  </THE-HEADER>
+  <CORE-CONTENT>
+    <REQ-IF-CONTENT>
+      <DATATYPES>
+        <DATATYPE-DEFINITION-STRING IDENTIFIER="DT-STRING" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="String" MAX-LENGTH="10000" />
+      </DATATYPES>
+      <SPEC-TYPES>
+        <SPEC-OBJECT-TYPE IDENTIFIER="SOT-NEED" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="Stakeholder need">
+          <SPEC-ATTRIBUTES>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-NEED-ID" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="id">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-NEED-STAKEHOLDER" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="stakeholder">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-NEED-CONCERN" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="concern">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-NEED-TEXT" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="text">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+          </SPEC-ATTRIBUTES>
+        </SPEC-OBJECT-TYPE>
+        <SPEC-OBJECT-TYPE IDENTIFIER="SOT-REQ" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="System requirement">
+          <SPEC-ATTRIBUTES>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-REQ-ID" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="id">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-REQ-TEXT" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="text">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-REQ-PATTERN" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="pattern">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-REQ-RATIONALE" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="rationale">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-REQ-VERIFICATION" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="verification">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+            <ATTRIBUTE-DEFINITION-STRING IDENTIFIER="AD-REQ-VQUESTION" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="verification_question">
+              <TYPE>
+                <DATATYPE-DEFINITION-STRING-REF>DT-STRING</DATATYPE-DEFINITION-STRING-REF>
+              </TYPE>
+            </ATTRIBUTE-DEFINITION-STRING>
+          </SPEC-ATTRIBUTES>
+        </SPEC-OBJECT-TYPE>
+        <SPEC-RELATION-TYPE IDENTIFIER="SRT-DERIVED" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="derived from" />
+        <SPECIFICATION-TYPE IDENTIFIER="ST-DOC" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="Requirements specification" />
+      </SPEC-TYPES>
+      <SPEC-OBJECTS>
+        <SPEC-OBJECT IDENTIFIER="SO-N-01" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-01">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Asset owner">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-01">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The asset owner needs the unit to deliver the charge and discharge power the EMS requests, so that trades are fulfilled.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-02" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-02">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Asset owner">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-02">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The asset owner needs the EMS to know at all times how much power and energy the battery can really deliver.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-03" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-03">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Asset owner">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-03">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The asset owner needs the battery to last its planned lifetime.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-04" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-04">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Battery supplier">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-04">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The battery supplier needs the cells to stay within the warranty limits for state of charge, temperature and charge rate.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-05" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-05">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Grid operator">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-05">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The grid operator needs the power exchanged at the connection point to stay within the agreed connection capacity.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-06" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-06">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Grid operator">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-06">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The grid operator needs the unit to behave predictably when it loses contact with the EMS.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-07" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-07">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Fire and safety authority">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-07">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The fire and safety authority needs the unit to be made electrically safe and disconnected from the grid as soon as a fire is detected.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-08" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-08">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Fire and safety authority">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-08">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The fire and safety authority needs the cells to be kept away from temperatures where thermal runaway becomes likely.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-09" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-09">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Fire and safety authority">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-09">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The fire and safety authority needs any person on site to be able to stop all power flow at once.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-10" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-10">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Maintenance technician">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-10">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The maintenance technician needs no power to flow while work is being done on the unit.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-N-11" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="N-11">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Maintenance technician">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-STAKEHOLDER</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SC-11">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-CONCERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The maintenance technician needs alarms and faults to be reported clearly enough to find the cause.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-NEED-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-NEED</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-001" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-001">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When an EMS power setpoint is received in Normal mode, the BESS controller shall send the limited setpoint to the inverter within 200 ms.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Two controller cycles of 100 ms. Fast enough for arbitrage, where setpoints change every few minutes.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Does the inverter setpoint change within 200 ms of a new EMS setpoint arriving in Normal mode?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-002" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-002">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the EMS sends a start command in Standby mode and no limit is violated, the BESS controller shall enter Normal mode within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Starting is not time-critical; 1 s allows the start checks to complete.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the mode Normal within 1 s of a start command, when all values are inside their limits?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-003" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-003">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the EMS sends a stop command in Normal mode, the BESS controller shall ramp the power setpoint to 0 kW within 10 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="A planned stop is ramped rather than stepped to avoid a sudden power jump at the grid connection.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Does the power setpoint reach 0 kW within 10 s of a stop command, without stepping straight to zero?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-004" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-004">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the power setpoint reaches 0 kW after an EMS stop command, the BESS controller shall enter Standby mode within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Completes the Normal to Standby transition described in the ConOps.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the mode Standby within 1 s of the ramp reaching 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-005" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-005">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The BESS controller shall report the state of charge, available charge power and available discharge power to the EMS at least once every 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="ubiquitous">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The EMS can only avoid selling unavailable capacity if it sees the limits continuously.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Are SoC and both available-power values reported at an interval of 1 s or less?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-006" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-006">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the BESS controller sends the inverter a setpoint lower than the EMS setpoint, the BESS controller shall report the limiting reason to the EMS within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Without a reason, the EMS sees a shortfall but cannot tell a temporary limit from a fault.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is a limiting reason reported within 1 s whenever the forwarded setpoint is lower than the requested one?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-007" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-007">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While the state of charge is below 15 %, the BESS controller shall limit discharge power linearly from 1000 kW at 15 % to 0 kW at 10 %.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Gradual reduction near the lower limit (OD-01) protects the cells and warns the EMS before capacity runs out.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="At 12.5 % SoC, is the discharge limit 500 kW, and at 10 % is it 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-008" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-008">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While the state of charge is above 85 %, the BESS controller shall limit charge power linearly from 1000 kW at 85 % to 0 kW at 90 %.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Mirror of SR-007 at the upper limit. Limits are directional, so charge and discharge are specified separately.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="At 87.5 % SoC, is the charge limit 500 kW, and at 90 % is it 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-009" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-009">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While the state of charge is at or below 10 %, the BESS controller shall limit discharge power to 0 kW.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Hard floor below the derating range of SR-007, so behaviour is defined for every SoC value.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="At 8 % SoC with a 1000 kW discharge request, is the inverter setpoint 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-010" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-010">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While the state of charge is at or above 90 %, the BESS controller shall limit charge power to 0 kW.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Hard ceiling above the derating range of SR-008.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="At 92 % SoC with a 1000 kW charge request, is the inverter setpoint 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-011" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-011">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While the state of charge is below 15 %, the BESS controller shall permit charge power up to 1000 kW.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Low SoC blocks discharge but must not block charging, which brings the battery back into its healthy range.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="At 8 % SoC with a 1000 kW charge request, is the inverter setpoint 1000 kW charge?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-012" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-012">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The BESS controller shall limit charge power and discharge power to a maximum of 1000 kW.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="ubiquitous">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="1000 kW on a 2 MWh battery is 0.5 C, the rate of a 2-hour configuration.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="With a 1500 kW request in either direction, is the inverter setpoint 1000 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-013" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-013">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While any cell temperature is above 45 °C, the BESS controller shall limit charge power and discharge power to 500 kW.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Fault category in OD-04. Halving the current reduces heat generation before the hard limits are reached.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="At a cell temperature of 47 °C with a 1000 kW request, is the inverter setpoint 500 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-014" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-014">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="If any cell temperature exceeds 55 °C, then the BESS controller shall limit charge power to 0 kW within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="unwanted-behaviour">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Charging adds the most heat and stress at high temperature; 55 °C is the charging limit in the ConOps.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is charge power 0 kW within 1 s of a cell temperature reading of 56 °C?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-015" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-015">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="If the measured power at the connection point exceeds 1000 kW for longer than 1 s, then the BESS controller shall reduce the inverter setpoint by the excess within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="unwanted-behaviour">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-012 limits the setpoint; this catches the case where the inverter overshoots it.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="With 1100 kW measured for 1.5 s, is the setpoint reduced by 100 kW within the following 1 s?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-016" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-016">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="If no valid message is received from the EMS for 5 s, then the BESS controller shall set the power setpoint to 0 kW within 200 ms.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="unwanted-behaviour">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="OD-02. The controller cannot follow trades it cannot see; zero power is the predictable safe state.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="After 5 s of EMS silence, is the power setpoint 0 kW within a further 200 ms?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-017" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-017">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the power setpoint reaches 0 kW after an EMS communication loss, the BESS controller shall enter Standby mode within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Matches the ConOps. Communication loss leads to Standby, not Emergency, because nothing is physically wrong.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the mode Standby within 1 s of power reaching 0 kW after a communication loss?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-018" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-018">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While in Standby mode after an EMS communication loss, the BESS controller shall keep the power setpoint at 0 kW until an EMS start command is received.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Prevents the unit from resuming an old setpoint automatically when the link comes back.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When EMS messages resume without a start command, does power stay at 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-019" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-019">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="If the fire detection system raises a fire alarm, then the BESS controller shall enter Emergency mode within 100 ms.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="unwanted-behaviour">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="One controller cycle. The actions taken in Emergency mode are defined once, in SR-020 to SR-023.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the mode Emergency within 100 ms of a fire alarm signal?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-020" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-020">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the BESS controller enters Emergency mode, the BESS controller shall set the power setpoint to 0 kW within 200 ms.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Stops the current that could feed a fire. Comes before opening the breaker, so the breaker does not interrupt full current.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the power setpoint 0 kW within 200 ms of entering Emergency mode?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-021" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-021">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the BESS controller enters Emergency mode, the BESS controller shall command the grid connection breaker to open within 500 ms.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Zero power still leaves the unit connected; opening the breaker isolates it from the grid.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is an open command sent to the breaker within 500 ms of entering Emergency mode, and after the power setpoint reached 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-022" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-022">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the BESS controller enters Emergency mode, the BESS controller shall report the triggering cause to the EMS within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The EMS must stop trading capacity that no longer exists, and the operator needs to know why.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Does the EMS receive the correct trigger cause within 1 s of entering Emergency mode?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-023" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-023">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While in Emergency mode, the BESS controller shall reject every EMS power setpoint.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Stops the EMS restarting the unit before a technician has reset it on site.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="In Emergency mode, does a 1000 kW EMS setpoint leave the inverter setpoint at 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-024" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-024">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="If any cell temperature exceeds 60 °C, then the BESS controller shall enter Emergency mode within 100 ms.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="unwanted-behaviour">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Emergency category in OD-04. This is the absolute maximum, beyond which stopping everything is the only safe action.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the mode Emergency within 100 ms of a cell temperature reading of 61 °C?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-025" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-025">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the highest cell temperature exceeds 35 °C, the BESS controller shall send the maximum cooling demand to the HVAC within 5 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Cooling acts slowly, so it starts well before the 45 °C derating threshold.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the maximum cooling demand sent within 5 s of a cell temperature reading of 36 °C?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-026" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-026">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="If a cell temperature reading is missing or outside -40 °C to 100 °C for longer than 2 s, then the BESS controller shall limit charge power and discharge power to 500 kW.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="unwanted-behaviour">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Fault category in OD-04. A failed sensor hides real temperatures, so the unit runs at reduced power until it is repaired.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="With one temperature reading missing for 3 s, is the power limited to 500 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-027" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-027">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="If the emergency stop button is pressed, then the BESS controller shall enter Emergency mode within 100 ms.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="unwanted-behaviour">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Same Emergency actions as a fire alarm (SR-020 to SR-023), triggered by a person.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the mode Emergency within 100 ms of the emergency stop signal?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-028" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-028">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While in Emergency mode, the BESS controller shall change to Standby mode only after a reset on the local operator panel while no Emergency trigger is active.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="A person on site must confirm the cause is cleared. A remote reset could restart a unit that is still unsafe.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is a reset refused while a trigger is still active, and accepted into Standby once all triggers are clear?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-029" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-029">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When the maintenance switch is turned on in Standby mode, the BESS controller shall enter Maintenance mode within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Maintenance is entered only from Standby, so power is already 0 kW when people start work.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Is the mode Maintenance within 1 s of the switch being turned on in Standby?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-030" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-030">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While in Maintenance mode, the BESS controller shall keep the power setpoint at 0 kW.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The core of SC-10. No power flow while people work on the unit.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="In Maintenance mode, does a 1000 kW EMS setpoint leave the inverter setpoint at 0 kW?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-031" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-031">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While in Maintenance mode, the BESS controller shall keep the grid connection breaker open.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Isolation from the grid, in addition to zero power.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="In Maintenance mode, is the breaker command 'open' at every controller cycle?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-032" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-032">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="While in Maintenance mode with the HVAC service switch off, the BESS controller shall keep sending a cooling demand to the HVAC.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="state-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="OD-03. The battery still holds energy and the container still heats up during maintenance.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="In Maintenance mode with the service switch off, is a cooling demand still sent when cells are above 35 °C?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-033" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-033">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="When a fault is detected, the BESS controller shall report the fault code, timestamp and measured value to the EMS within 1 s.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="event-driven">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="A fault code alone does not tell the technician how far a value was outside its limit.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Test">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="For an injected sensor fault, does the report contain code, timestamp and value, within 1 s?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+        <SPEC-OBJECT IDENTIFIER="SO-SR-034" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <VALUES>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="SR-034">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-ID</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="The BESS controller shall store at least the last 1000 mode changes and faults with their timestamps.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-TEXT</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="ubiquitous">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-PATTERN</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Allows a technician to reconstruct what happened before an incident.">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-RATIONALE</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Inspection">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VERIFICATION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+            <ATTRIBUTE-VALUE-STRING THE-VALUE="Does the event log design hold at least 1000 entries with timestamps?">
+              <DEFINITION>
+                <ATTRIBUTE-DEFINITION-STRING-REF>AD-REQ-VQUESTION</ATTRIBUTE-DEFINITION-STRING-REF>
+              </DEFINITION>
+            </ATTRIBUTE-VALUE-STRING>
+          </VALUES>
+          <TYPE>
+            <SPEC-OBJECT-TYPE-REF>SOT-REQ</SPEC-OBJECT-TYPE-REF>
+          </TYPE>
+        </SPEC-OBJECT>
+      </SPEC-OBJECTS>
+      <SPEC-RELATIONS>
+        <SPEC-RELATION IDENTIFIER="REL-SR-001-N-01" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-001</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-01</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-002-N-01" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-002</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-01</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-003-N-01" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-003</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-01</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-004-N-01" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-004</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-01</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-005-N-02" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-005</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-02</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-006-N-02" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-006</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-02</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-007-N-03" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-007</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-03</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-008-N-03" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-008</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-03</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-009-N-03" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-009</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-03</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-010-N-03" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-010</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-03</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-011-N-03" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-011</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-03</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-012-N-04" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-012</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-04</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-013-N-04" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-013</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-04</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-014-N-04" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-014</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-04</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-015-N-05" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-015</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-05</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-016-N-06" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-016</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-06</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-017-N-06" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-017</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-06</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-018-N-06" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-018</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-06</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-019-N-07" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-019</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-07</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-020-N-07" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-020</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-07</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-021-N-07" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-021</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-07</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-022-N-07" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-022</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-07</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-023-N-07" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-023</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-07</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-024-N-08" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-024</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-08</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-025-N-08" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-025</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-08</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-026-N-08" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-026</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-08</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-027-N-09" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-027</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-09</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-028-N-09" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-028</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-09</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-029-N-10" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-029</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-10</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-030-N-10" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-030</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-10</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-031-N-10" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-031</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-10</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-032-N-10" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-032</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-10</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-033-N-11" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-033</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-11</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+        <SPEC-RELATION IDENTIFIER="REL-SR-034-N-11" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+          <SOURCE>
+            <SPEC-OBJECT-REF>SO-SR-034</SPEC-OBJECT-REF>
+          </SOURCE>
+          <TARGET>
+            <SPEC-OBJECT-REF>SO-N-11</SPEC-OBJECT-REF>
+          </TARGET>
+          <TYPE>
+            <SPEC-RELATION-TYPE-REF>SRT-DERIVED</SPEC-RELATION-TYPE-REF>
+          </TYPE>
+        </SPEC-RELATION>
+      </SPEC-RELATIONS>
+      <SPECIFICATIONS>
+        <SPECIFICATION IDENTIFIER="SPEC-BESS" LAST-CHANGE="2026-11-29T10:46:34+00:00" LONG-NAME="BESS controller requirements">
+          <TYPE>
+            <SPECIFICATION-TYPE-REF>ST-DOC</SPECIFICATION-TYPE-REF>
+          </TYPE>
+          <CHILDREN>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-01" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-01</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-001" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-001</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-002" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-002</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-003" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-003</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-004" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-004</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-02" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-02</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-005" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-005</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-006" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-006</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-03" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-03</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-007" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-007</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-008" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-008</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-009" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-009</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-010" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-010</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-011" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-011</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-04" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-04</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-012" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-012</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-013" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-013</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-014" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-014</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-05" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-05</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-015" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-015</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-06" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-06</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-016" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-016</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-017" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-017</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-018" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-018</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-07" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-07</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-019" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-019</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-020" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-020</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-021" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-021</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-022" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-022</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-023" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-023</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-08" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-08</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-024" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-024</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-025" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-025</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-026" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-026</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-09" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-09</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-027" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-027</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-028" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-028</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-10" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-10</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-029" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-029</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-030" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-030</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-031" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-031</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-032" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-032</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+            <SPEC-HIERARCHY IDENTIFIER="H-N-11" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+              <OBJECT>
+                <SPEC-OBJECT-REF>SO-N-11</SPEC-OBJECT-REF>
+              </OBJECT>
+              <CHILDREN>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-033" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-033</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+                <SPEC-HIERARCHY IDENTIFIER="H-SR-034" LAST-CHANGE="2026-11-29T10:46:34+00:00">
+                  <OBJECT>
+                    <SPEC-OBJECT-REF>SO-SR-034</SPEC-OBJECT-REF>
+                  </OBJECT>
+                </SPEC-HIERARCHY>
+              </CHILDREN>
+            </SPEC-HIERARCHY>
+          </CHILDREN>
+        </SPECIFICATION>
+      </SPECIFICATIONS>
+    </REQ-IF-CONTENT>
+  </CORE-CONTENT>
+</REQ-IF>
